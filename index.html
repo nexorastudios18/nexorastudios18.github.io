@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nexora Studios — Classic Card Games for Mobile</title>
+  <meta name="description" content="Nexora Studios creates classic card games for mobile: Callbreak, Crazy 8, Hearts, Teen Do Panch, Bhabhi, Scopa King and Mindi. Available on Google Play." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%238b5cf6'/><text x='50' y='70' font-size='60' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>N</text></svg>" />
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="nav">
+    <div class="container">
+      <a href="index.html" class="logo">
+        <div class="logo-mark">N</div>
+        <span>Nexora <b>Studios</b></span>
+      </a>
+      <button class="menu-btn" aria-label="Open menu">&#9776;</button>
+      <ul class="nav-links">
+        <li><a href="#home" class="active">Home</a></li>
+        <li><a href="#games">Games</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="privacy-policy.html">Privacy Policy</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero with 3D scene -->
+  <header class="hero" id="home">
+    <canvas id="hero-canvas"></canvas>
+    <div class="container">
+      <div class="hero-content">
+        <span class="badge">&#9824; Classic card games, reimagined</span>
+        <h1>Play the cards <span class="grad">you love</span>, anywhere.</h1>
+        <p>Nexora Studios builds smooth, beautiful mobile versions of the world's favourite card games — from Callbreak and Hearts to Teen Do Panch and Scopa.</p>
+        <div class="btns">
+          <a href="#games" class="btn btn-primary">Explore Games &rarr;</a>
+          <a href="#contact" class="btn btn-ghost">Contact Us</a>
+        </div>
+        <div class="stats">
+          <div><strong>7+</strong><span>Card Games</span></div>
+          <div><strong>Free</strong><span>To Download</span></div>
+          <div><strong>Android</strong><span>iOS coming soon</span></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Games -->
+  <section id="games">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2>Our <span class="grad">Games</span></h2>
+        <p>All our games are available now on Google Play. App Store versions are coming soon.</p>
+      </div>
+      <div class="games-grid" id="games-grid"><!-- filled by js/main.js --></div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2>Why <span class="grad">Nexora Studios</span>?</h2>
+        <p>We are passionate about bringing traditional card games to your phone with clean design, smart opponents and smooth gameplay.</p>
+      </div>
+      <div class="features">
+        <div class="feature reveal"><div class="ico">&#127183;</div><h4>Authentic Rules</h4><p>Play the classic games just the way you play them with friends and family.</p></div>
+        <div class="feature reveal"><div class="ico">&#129302;</div><h4>Smart Opponents</h4><p>Challenging computer players that make every round exciting.</p></div>
+        <div class="feature reveal"><div class="ico">&#9889;</div><h4>Fast &amp; Lightweight</h4><p>Optimised to run smoothly on a wide range of Android devices.</p></div>
+        <div class="feature reveal"><div class="ico">&#128274;</div><h4>Privacy First</h4><p>Your data is handled with care. Read our <a href="privacy-policy.html" style="color:var(--accent-2)">Privacy Policy</a>.</p></div>
+      </div>
+      <div class="cube-wrap reveal">
+        <div class="cube">
+          <div class="f1">&#9824;</div>
+          <div class="f2 red">&#9829;</div>
+          <div class="f3 red">&#9830;</div>
+          <div class="f4">&#9827;</div>
+          <div class="f5" style="font-size:2rem;font-weight:800">NEXORA</div>
+          <div class="f6" style="font-size:2rem;font-weight:800">STUDIOS</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="container">
+      <div class="contact-box reveal">
+        <h2>Get in <span class="grad">touch</span></h2>
+        <p>Questions, feedback or business enquiries? We'd love to hear from you.</p>
+        <a href="mailto:help.nexora@gmail.com" class="btn btn-primary">&#9993; help.nexora@gmail.com</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <span>&copy; <span id="year"></span> Nexora Studios. All rights reserved.</span>
+      <div class="links">
+        <a href="#games">Games</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="mailto:help.nexora@gmail.com">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script type="module" src="js/hero3d.js"></script>
+</body>
+</html>
