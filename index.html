@@ -4,105 +4,130 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Nexora Studios — Mobile Apps &amp; Games</title>
-  <meta name="description" content="Nexora Studios is a mobile app and game development studio. We build fast, beautiful apps and games for Android, with iOS coming soon." />
+  <meta name="description" content="Nexora Studios is a mobile app and game development studio from India. We build simple, smooth and beautiful apps and games for Android, with iOS coming soon." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%238b5cf6'/><text x='50' y='70' font-size='60' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>N</text></svg>" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23111a1a'/><g fill='%231dc7b7'><rect x='26' y='26' width='12' height='12' rx='3'/><rect x='62' y='26' width='12' height='12' rx='3'/><rect x='44' y='44' width='12' height='12' rx='3'/><rect x='26' y='62' width='12' height='12' rx='3'/><rect x='62' y='62' width='12' height='12' rx='3'/></g></svg>" />
+  <script src="js/theme.js"></script>
 </head>
 <body>
 
-  <!-- Navbar -->
   <nav class="nav">
     <div class="container">
-      <a href="index.html" class="logo">
-        <div class="logo-mark">N</div>
-        <span>Nexora <b>Studios</b></span>
-      </a>
+      <a href="index.html" class="brand"><span class="brand-mark"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>Nexora Studios</a>
       <button class="menu-btn" aria-label="Open menu">&#9776;</button>
       <ul class="nav-links">
-        <li><a href="#home" class="active">Home</a></li>
-        <li><a href="#services">What We Do</a></li>
-        <li><a href="#games">Apps &amp; Games</a></li>
-        <li><a href="#about">About</a></li>
+        <li><a href="#apps">Apps &amp; Games</a></li>
+        <li><a href="#what-we-do">What We Do</a></li>
+        <li><a href="#how">How We Work</a></li>
         <li><a href="#contact">Contact</a></li>
-        <li><a href="privacy-policy.html">Privacy Policy</a></li>
+        <li><a href="privacy-policy.html">Privacy</a></li>
         <li><a href="terms.html">Terms</a></li>
       </ul>
     </div>
   </nav>
 
-  <!-- Hero with 3D scene -->
+  <!-- Hero -->
   <header class="hero" id="home">
-    <canvas id="hero-canvas"></canvas>
     <div class="container">
-      <div class="hero-content">
-        <span class="badge">&#128241; Mobile apps &amp; games studio</span>
-        <h1>We build apps &amp; games <span class="grad">people love</span>.</h1>
-        <p>Nexora Studios is a mobile app and game development studio. We design and build fast, beautiful and easy-to-use apps and games — from our popular classic card games to useful everyday apps.</p>
-        <div class="btns">
-          <a href="#games" class="btn btn-primary">Explore Our Work &rarr;</a>
-          <a href="#contact" class="btn btn-ghost">Contact Us</a>
+      <div class="hero-text">
+        <div class="hero-brand"><span class="brand-mark"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span>Nexora Studios</span></div>
+        <div class="mono">A mobile apps &amp; games studio</div>
+        <h1>Apps &amp; games,<br />made to be <em>enjoyed</em>.</h1>
+        <p class="lead">Simple to pick up. Smooth to use. Built with care for your phone — from classic card games to useful everyday apps.</p>
+        <div class="badges">
+          <a class="badge" href="#apps" title="All our apps and games are on Google Play">
+            <svg viewBox="0 0 24 24"><path fill="#34d399" d="M3.6 1.8 13.8 12 3.6 22.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1z"/><path fill="#fbbf24" d="m17.1 8.7-3.3 3.3 3.3 3.3 3.8-2.2c.7-.4.7-1.4 0-1.8z"/><path fill="#60a5fa" d="M3.6 1.8c.3-.2.8-.2 1.2 0l12.3 6.9-3.3 3.3z"/><path fill="#f87171" d="M13.8 12l3.3 3.3-12.3 6.9c-.4.2-.9.2-1.2 0z"/></svg>
+            <span><small>GET THEM ON</small>Google Play</span>
+          </a>
+          <span class="badge soon" title="Coming soon to the App Store">
+            <svg viewBox="0 0 24 24"><path fill="currentColor" d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.1 1.1.1 2.3-.6 3.1-1.5z"/></svg>
+            <span><small>Download on the</small>App Store</span><span class="pill">Soon</span>
+          </span>
         </div>
-        <div class="stats">
-          <div><strong>7+</strong><span>Apps &amp; Games Live</span></div>
-          <div><strong>Free</strong><span>To Download</span></div>
-          <div><strong>Android</strong><span>iOS Coming Soon</span></div>
+        <div class="trust"><span>Free to download</span><span>Play offline</span><span>Privacy first</span></div>
+        <p class="rating"><span class="dots">&#9679;&#9679;&#9679;&#9679;&#9679;&#9679;&#9679;</span><b>7</b> apps &amp; games live on Google Play</p>
+      </div>
+
+      <div class="phone-stage">
+        <div class="phone" id="phone">
+          <div class="screen">
+            <div class="status"><span id="clock">9:41</span><span class="island"></span><span class="icons"><i></i></span></div>
+            <div class="screen-head"><span class="dots"><i></i><i></i><i></i><i></i></span><span class="t">Nexora</span></div>
+            <div class="seg" role="tablist">
+              <button class="on" data-view="grid" role="tab">Apps</button>
+              <button data-view="list" role="tab">List</button>
+            </div>
+            <div class="screen-body">
+              <div class="view" id="v-grid"><div class="app-grid" id="phone-grid"></div></div>
+              <div class="view hidden-right" id="v-list"></div>
+              <div class="view hidden-right app-page" id="v-app"></div>
+            </div>
+            <div class="home-bar"></div>
+          </div>
         </div>
+        <p class="phone-caption">Go ahead, tap an app. Every icon, screenshot and description is real.</p>
       </div>
     </div>
   </header>
 
-  <!-- What we do -->
-  <section id="services">
-    <div class="container">
-      <div class="section-head reveal">
-        <h2>What <span class="grad">We Do</span></h2>
-        <p>From idea to the app store, we create mobile experiences that are simple, fast and fun to use.</p>
-      </div>
-      <div class="features">
-        <div class="feature reveal"><div class="ico">&#127918;</div><h4>Mobile Games</h4><p>Fun, polished games with smart opponents, smooth animations and gameplay that keeps you coming back.</p></div>
-        <div class="feature reveal"><div class="ico">&#128241;</div><h4>Mobile Apps</h4><p>Useful, easy-to-use apps that solve everyday problems with clean design and reliable performance.</p></div>
-        <div class="feature reveal"><div class="ico">&#127912;</div><h4>Design &amp; UX</h4><p>Beautiful interfaces and thoughtful user experience, designed for every screen size.</p></div>
-        <div class="feature reveal"><div class="ico">&#128640;</div><h4>Launch &amp; Updates</h4><p>We publish on Google Play, with the App Store coming soon, and keep improving our products with regular updates.</p></div>
-      </div>
-    </div>
-  </section>
-
   <!-- Apps & Games -->
-  <section id="games">
+  <section id="apps">
     <div class="container">
-      <div class="section-head reveal">
-        <h2>Our <span class="grad">Apps &amp; Games</span></h2>
-        <p>Our apps and games are available now on Google Play, with App Store versions coming soon. Tap "More Details" to see screenshots and the full description.</p>
+      <div class="sec-head reveal">
+        <div class="mono">01 — Our apps &amp; games</div>
+        <h2>Made by us, <em>loved</em> by players.</h2>
+        <p>Everything we've shipped so far is live on Google Play, with App Store versions on the way. Open "More Details" for screenshots and the full description.</p>
       </div>
-      <div class="games-grid" id="games-grid"><!-- filled by js/main.js --></div>
+      <div class="games-grid" id="games-grid"></div>
     </div>
   </section>
 
-  <!-- About -->
-  <section id="about">
+  <!-- What we do -->
+  <section id="what-we-do">
     <div class="container">
-      <div class="section-head reveal">
-        <h2>Why <span class="grad">Nexora Studios</span>?</h2>
-        <p>We are a passionate team of developers and designers who love building mobile apps and games that people enjoy using every day.</p>
+      <div class="sec-head reveal">
+        <div class="mono">02 — What we do</div>
+        <h2>From an idea to <em>your</em> home screen.</h2>
+        <p>We design, build and look after every product ourselves, so each one feels the same: calm, quick and easy.</p>
       </div>
-      <div class="features">
-        <div class="feature reveal"><div class="ico">&#11088;</div><h4>Quality First</h4><p>Every app and game is carefully designed, tested and polished before it reaches you.</p></div>
-        <div class="feature reveal"><div class="ico">&#128101;</div><h4>Made for Everyone</h4><p>Simple, friendly designs that anyone can pick up and enjoy, at any age.</p></div>
-        <div class="feature reveal"><div class="ico">&#9889;</div><h4>Fast &amp; Lightweight</h4><p>Small downloads that run smoothly on a wide range of devices, even offline.</p></div>
-        <div class="feature reveal"><div class="ico">&#128274;</div><h4>Privacy First</h4><p>Your data is handled with care. Read our <a href="privacy-policy.html" style="color:var(--accent-2)">Privacy Policy</a>.</p></div>
+      <div class="rows reveal">
+        <div class="row"><span class="n">/01</span><h3>Mobile games</h3><p>Polished games with smart opponents, smooth animations and short rounds that fit into any moment of your day.</p></div>
+        <div class="row"><span class="n">/02</span><h3>Mobile apps</h3><p>Useful, focused apps that solve everyday problems without clutter, sign-ups or confusing menus.</p></div>
+        <div class="row"><span class="n">/03</span><h3>Design &amp; experience</h3><p>Clean interfaces, readable layouts and careful details, designed to work on every screen size.</p></div>
+        <div class="row"><span class="n">/04</span><h3>Launch &amp; care</h3><p>We publish on Google Play, with the App Store coming soon, and keep improving each product with regular updates.</p></div>
       </div>
-      <div class="cube-wrap reveal">
-        <div class="cube">
-          <div class="f1">&#127918;</div>
-          <div class="f2">&#128241;</div>
-          <div class="f3 red">&#9830;</div>
-          <div class="f4">&#9827;</div>
-          <div class="f5" style="font-size:2rem;font-weight:800">NEXORA</div>
-          <div class="f6" style="font-size:2rem;font-weight:800">STUDIOS</div>
-        </div>
+    </div>
+  </section>
+
+  <!-- How we work -->
+  <section id="how">
+    <div class="container">
+      <div class="sec-head reveal">
+        <div class="mono">03 — How we work</div>
+        <h2>Three steps, <em>no</em> shortcuts.</h2>
+      </div>
+      <div class="steps">
+        <div class="step reveal"><span class="n">1</span><h3>Start simple</h3><p>Every app begins with one clear idea: what should it feel like the first time you open it?</p></div>
+        <div class="step reveal"><span class="n">2</span><h3>Build &amp; polish</h3><p>We build, play, test and refine until every tap feels right — on low-end phones too.</p></div>
+        <div class="step reveal"><span class="n">3</span><h3>Launch &amp; listen</h3><p>After launch we read your reviews and emails, and keep shipping updates based on them.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Principles -->
+  <section id="principles">
+    <div class="container">
+      <div class="sec-head reveal">
+        <div class="mono">04 — What we believe</div>
+        <h2>Good software should feel <em>quiet</em>.</h2>
+      </div>
+      <div class="cols">
+        <div class="col reveal"><div class="mono">Simple</div><h3>Easy for everyone</h3><ul><li>Pick up and play in seconds</li><li>Clear layouts, readable text</li><li>Works for every age</li></ul></div>
+        <div class="col reveal"><div class="mono">Light</div><h3>Fast on any phone</h3><ul><li>Small downloads</li><li>Smooth on budget devices</li><li>Many apps play fully offline</li></ul></div>
+        <div class="col reveal"><div class="mono">Private</div><h3>Respect for your data</h3><ul><li>No account needed to play</li><li>We never sell your personal data</li><li>Read our <a href="privacy-policy.html">Privacy Policy</a></li></ul></div>
       </div>
     </div>
   </section>
@@ -110,23 +135,24 @@
   <!-- Contact -->
   <section id="contact">
     <div class="container">
-      <div class="contact-box reveal">
-        <h2>Get in <span class="grad">touch</span></h2>
-        <p>Questions, feedback, app ideas or business enquiries? We'd love to hear from you.</p>
-        <a href="mailto:help.nexora@gmail.com" class="btn btn-primary">&#9993; help.nexora@gmail.com</a>
+      <div class="cta reveal">
+        <div class="mono">05 — Say hello</div>
+        <h2>Have an idea or <em>feedback</em>?</h2>
+        <p>Questions, suggestions, app ideas or business enquiries — we read every email.</p>
+        <a href="mailto:help.nexora@gmail.com" class="btn">&#9993;&nbsp; help.nexora@gmail.com</a>
       </div>
     </div>
   </section>
 
   <footer>
     <div class="container">
-      <span>&copy; <span id="year"></span> Nexora Studios. All rights reserved.</span>
-      <div class="links">
-        <a href="#games">Apps &amp; Games</a>
-        <a href="privacy-policy.html">Privacy Policy</a>
-        <a href="terms.html">Terms &amp; Conditions</a>
-        <a href="mailto:help.nexora@gmail.com">Contact</a>
+      <div class="foot">
+        <div><a href="index.html" class="brand"><span class="brand-mark"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>Nexora Studios</a><p>Apps &amp; games, quietly crafted.</p></div>
+        <div><h4>Explore</h4><ul><li><a href="index.html#apps">Apps &amp; Games</a></li><li><a href="index.html#what-we-do">What We Do</a></li><li><a href="index.html#how">How We Work</a></li></ul></div>
+        <div><h4>Company</h4><ul><li><a href="index.html#contact">Contact</a></li><li><a href="mailto:help.nexora@gmail.com">help.nexora@gmail.com</a></li></ul></div>
+        <div><h4>Legal</h4><ul><li><a href="privacy-policy.html">Privacy Policy</a></li><li><a href="terms.html">Terms &amp; Conditions</a></li></ul></div>
       </div>
+      <div class="copy"><span>&copy; <span class="year"></span> Nexora Studios</span><span>Made in India</span></div>
     </div>
   </footer>
 
@@ -140,6 +166,5 @@
 
   <script src="js/games-data.js"></script>
   <script src="js/main.js"></script>
-  <script type="module" src="js/hero3d.js"></script>
 </body>
 </html>
