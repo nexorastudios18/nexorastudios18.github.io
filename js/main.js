@@ -9,62 +9,39 @@ const GAMES = [
   { key: "scopaking", name: "Scopa King", id: "com.kaal.scopaking", tag: "Card game" },
   { key: "mindi", name: "Mindi", id: "com.kaal.mindi", tag: "Card game" },
 ].map(g => ({ ...g, ...(window.GAMES_DATA || {})[g.key] }));
+window.NEXORA_GAMES = GAMES;
 
 const esc = t => String(t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const playUrl = g => `https://play.google.com/store/apps/details?id=${g.id}`;
 const paragraphs = text => (text || "").split("\n").map(t => t.trim()).filter(Boolean);
-function summary(text, max = 150) {
-  const para = paragraphs(text).find(t => t.length > 60) || "";
-  return para.length > max ? para.slice(0, max - 3).replace(/\s+\S*$/, "") + "…" : para;
-}
+const summary = text => paragraphs(text).find(t => t.length > 60) || "";
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const canHover = window.matchMedia("(hover: hover)").matches;
 
 const PLAY_SVG = `<svg viewBox="0 0 24 24"><path fill="#34d399" d="M3.6 1.8 13.8 12 3.6 22.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1z"/><path fill="#fbbf24" d="m17.1 8.7-3.3 3.3 3.3 3.3 3.8-2.2c.7-.4.7-1.4 0-1.8z"/><path fill="#60a5fa" d="M3.6 1.8c.3-.2.8-.2 1.2 0l12.3 6.9-3.3 3.3z"/><path fill="#f87171" d="M13.8 12l3.3 3.3-12.3 6.9c-.4.2-.9.2-1.2 0z"/></svg>`;
 
-/* ---------- Apps & games grid ---------- */
-function renderGames() {
-  const grid = document.getElementById("games-grid");
-  if (!grid) return;
-  grid.innerHTML = GAMES.map((g, i) => `
-    <article class="game-card reveal">
-      <img class="game-icon" src="${g.icon}" alt="${esc(g.name)} app icon" width="72" height="72" loading="lazy" />
-      <span class="tag">${g.tag}</span>
-      <h3>${esc(g.name)}</h3>
-      <p>${esc(summary(g.description))}</p>
-      <div class="card-actions">
-        <button class="details-btn" data-game="${i}">More Details</button>
-        <a class="play-btn" href="${playUrl(g)}" target="_blank" rel="noopener">${PLAY_SVG} Google Play</a>
-      </div>
-    </article>`).join("") + `
-    <article class="game-card soon-card reveal">
-      <div class="soon-icon">+</div>
-      <span class="tag">In development</span>
-      <h3>More apps &amp; games coming soon</h3>
-      <p>We're working on new apps and games for Android and iOS. Tell us what you'd like us to build next!</p>
-      <a class="details-btn" href="#contact">Share your idea &rarr;</a>
-    </article>`;
-  grid.querySelectorAll("button.details-btn").forEach(b => b.addEventListener("click", () => openGame(+b.dataset.game)));
-}
-
-/* ---------- Details pop-up ---------- */
+/* ---------- App details pop-up ---------- */
 function openGame(i) {
   const g = GAMES[i];
   const modal = document.getElementById("game-modal");
   if (!g || !modal) return;
   modal.querySelector(".modal-body").innerHTML = `
     <div class="modal-head">
-      <img src="${g.icon}" alt="" width="88" height="88" />
+      <img src="${g.icon}" alt="" width="92" height="92" />
       <div><h3 id="modal-title">${esc(g.title || g.name)}</h3><span class="tag">Nexora Studios · ${g.tag}</span></div>
     </div>
     <div class="shots">${(g.screenshots || []).map((src, n) => `<img src="${src}" alt="${esc(g.name)} screenshot ${n + 1}" loading="lazy" />`).join("")}</div>
     <div class="desc">${paragraphs(g.description).map(p => `<p>${esc(p)}</p>`).join("")}</div>
-    <div class="card-actions">
-      <a class="play-btn" href="${playUrl(g)}" target="_blank" rel="noopener">${PLAY_SVG} Get it on Google Play</a>
-      <span class="details-btn" style="cursor:default;opacity:.7">App Store · Coming soon</span>
+    <div class="modal-acts">
+      <a class="btn btn-primary" href="${playUrl(g)}" target="_blank" rel="noopener">${PLAY_SVG} Get it on Google Play</a>
+      <span class="soon">App Store · Coming soon</span>
     </div>`;
   modal.classList.add("open");
   document.body.style.overflow = "hidden";
-  modal.querySelector(".modal-close").focus();
+  modal.querySelector(".modal-box").scrollTop = 0;
+  modal.querySelector(".modal-close").focus({ preventScroll: true });
 }
+window.openGame = openGame;
 function closeGame() {
   const modal = document.getElementById("game-modal");
   if (!modal) return;
@@ -79,91 +56,169 @@ function initModal() {
   document.addEventListener("keydown", e => { if (e.key === "Escape") closeGame(); });
 }
 
-/* ---------- Interactive phone ---------- */
-function initPhone() {
-  const gridEl = document.getElementById("phone-grid");
-  if (!gridEl) return;
-  const views = { grid: document.getElementById("v-grid"), list: document.getElementById("v-list"), app: document.getElementById("v-app") };
-  const segBtns = document.querySelectorAll(".seg button");
-  let current = "grid", lastTab = "grid";
+/* ---------- 3D carousel ---------- */
+function initCarousel() {
+  const ring = document.getElementById("ring");
+  const stage = document.getElementById("ring-stage");
+  const dotsEl = document.getElementById("ring-dots");
+  if (!ring) return;
 
-  gridEl.innerHTML = GAMES.map((g, i) => `
-    <button class="app-tile${i === 0 ? " pulse" : ""}" data-i="${i}"><img src="${g.icon}" alt="" />${esc(g.name)}</button>`).join("") +
-    `<a class="app-tile" href="#contact"><span class="plus">+</span>Coming soon</a>`;
-  views.list.innerHTML = GAMES.map((g, i) => `
-    <button class="list-row" data-i="${i}"><img src="${g.icon}" alt="" /><span><b>${esc(g.name)}</b><small>${g.tag}</small></span><span class="get">VIEW</span></button>`).join("");
+  ring.innerHTML = GAMES.map((g, i) => `
+    <article class="app-card" data-i="${i}">
+      <div class="shot"><img src="${(g.screenshots || [])[0] || g.icon}" alt="" loading="lazy" draggable="false" /></div>
+      <div class="head"><img src="${g.icon}" alt="${esc(g.name)} icon" draggable="false" /><div><span class="tag">${g.tag}</span><h3>${esc(g.name)}</h3></div></div>
+      <p>${esc(summary(g.description))}</p>
+      <div class="acts">
+        <button class="more-btn" data-open="${i}">More Details</button>
+        <a class="gp-btn" href="${playUrl(g)}" target="_blank" rel="noopener" draggable="false">${PLAY_SVG} Google Play</a>
+      </div>
+    </article>`).join("") + `
+    <article class="app-card soon-card" data-i="${GAMES.length}">
+      <div class="plus">+</div>
+      <span class="tag">In development</span>
+      <h3 style="margin:6px 0 10px">More apps &amp; games coming soon</h3>
+      <p>We're building new apps and games for Android and iOS. Tell us what you'd love to see next!</p>
+      <a class="more-btn" href="#contact" draggable="false">Share your idea &rarr;</a>
+    </article>`;
 
-  function show(name) {
-    const order = ["grid", "list", "app"];
-    Object.entries(views).forEach(([k, el]) => {
-      el.classList.remove("hidden-left", "hidden-right");
-      if (k !== name) el.classList.add(order.indexOf(k) < order.indexOf(name) ? "hidden-left" : "hidden-right");
+  dotsEl.innerHTML = GAMES.map((g, i) => `<button class="ring-dot" data-go="${i}" aria-label="${esc(g.name)}"><img src="${g.icon}" alt="" /></button>`).join("") +
+    `<button class="ring-dot plus" data-go="${GAMES.length}" aria-label="Coming soon">+</button>`;
+
+  const cards = [...ring.children];
+  const dots = [...dotsEl.children];
+  const n = cards.length, step = 360 / n;
+  let radius = 0, rot = 0, index = 0;
+
+  function layout() {
+    const w = ring.offsetWidth;
+    radius = Math.round(w / 2 / Math.tan(Math.PI / n)) + 30;
+    cards.forEach((c, i) => (c.style.transform = `rotateY(${i * step}deg) translateZ(${radius}px)`));
+    render();
+  }
+  function render() {
+    ring.style.transform = `translateZ(${-radius}px) rotateY(${-rot}deg)`;
+    index = ((Math.round(rot / step) % n) + n) % n;
+    cards.forEach((c, i) => {
+      let d = Math.abs(((i * step - rot) % 360 + 540) % 360 - 180);
+      c.style.filter = `brightness(${1 - Math.min(d, 120) / 220})`;
+      c.classList.toggle("front", i === index);
     });
-    current = name;
-    if (name !== "app") { lastTab = name; segBtns.forEach(b => b.classList.toggle("on", b.dataset.view === name)); }
+    dots.forEach((d, i) => d.classList.toggle("on", i === index));
   }
-
-  function openApp(i) {
-    const g = GAMES[i];
-    views.app.innerHTML = `
-      <button class="back">&larr; Back</button>
-      <div class="top"><img src="${g.icon}" alt="" /><div><h4>${esc(g.title || g.name)}</h4><small>Nexora Studios</small></div></div>
-      <a class="install" href="${playUrl(g)}" target="_blank" rel="noopener">Get on Google Play</a>
-      <div class="mini-shots">${(g.screenshots || []).slice(0, 5).map(s => `<img src="${s}" alt="" loading="lazy" />`).join("")}</div>
-      <p>${esc(summary(g.description, 260))}</p>`;
-    views.app.scrollTop = 0;
-    views.app.querySelector(".back").addEventListener("click", () => show(lastTab));
-    document.querySelectorAll(".app-tile.pulse").forEach(t => t.classList.remove("pulse"));
-    show("app");
+  function goTo(i) {
+    let target = i * step;
+    let diff = ((target - rot) % 360 + 540) % 360 - 180;
+    rot += diff;
+    ring.style.transition = "transform .9s cubic-bezier(.2,.8,.2,1)";
+    render();
   }
+  const next = () => goTo(index + 1), prev = () => goTo(index - 1);
 
-  document.querySelector(".screen-body").addEventListener("click", e => {
-    const t = e.target.closest("[data-i]");
-    if (t) openApp(+t.dataset.i);
+  document.getElementById("ring-next").addEventListener("click", () => { next(); pause(); });
+  document.getElementById("ring-prev").addEventListener("click", () => { prev(); pause(); });
+  dotsEl.addEventListener("click", e => { const b = e.target.closest("[data-go]"); if (b) { goTo(+b.dataset.go); pause(); } });
+
+  // drag / swipe
+  let dragging = false, startX = 0, startRot = 0, moved = 0;
+  stage.addEventListener("pointerdown", e => {
+    if (e.target.closest("a, button")) return;
+    dragging = true; moved = 0; startX = e.clientX; startRot = rot;
+    ring.style.transition = "none"; stage.classList.add("dragging");
+    stage.setPointerCapture(e.pointerId);
   });
-  segBtns.forEach(b => b.addEventListener("click", () => show(b.dataset.view)));
+  stage.addEventListener("pointermove", e => {
+    if (!dragging) return;
+    const dx = e.clientX - startX; moved = Math.max(moved, Math.abs(dx));
+    rot = startRot - dx * 0.32; render();
+  });
+  const end = e => {
+    if (!dragging) return;
+    dragging = false; stage.classList.remove("dragging");
+    if (moved < 6) {
+      const card = document.elementFromPoint(e.clientX, e.clientY)?.closest(".app-card");
+      if (card) { const i = +card.dataset.i; i === index && i < GAMES.length ? openGame(i) : goTo(i); }
+      else goTo(index);
+    } else goTo(Math.round(rot / step));
+    pause();
+  };
+  stage.addEventListener("pointerup", end);
+  stage.addEventListener("pointercancel", end);
+  ring.addEventListener("click", e => { const b = e.target.closest("[data-open]"); if (b) openGame(+b.dataset.open); });
 
-  // live clock
-  const clock = document.getElementById("clock");
-  const tick = () => { const d = new Date(); clock.textContent = `${d.getHours()}:${String(d.getMinutes()).padStart(2, "0")}`; };
-  tick(); setInterval(tick, 20000);
+  // keyboard
+  stage.tabIndex = 0;
+  stage.addEventListener("keydown", e => { if (e.key === "ArrowRight") next(); if (e.key === "ArrowLeft") prev(); });
 
-  // 3D tilt following the mouse
-  const phone = document.getElementById("phone");
-  const stage = document.querySelector(".phone-stage");
-  if (window.matchMedia("(hover: hover)").matches && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    phone.style.transform = "rotateY(-14deg) rotateX(6deg)";
-    window.addEventListener("pointermove", e => {
-      const r = stage.getBoundingClientRect();
-      const x = (e.clientX - (r.left + r.width / 2)) / window.innerWidth;
-      const y = (e.clientY - (r.top + r.height / 2)) / window.innerHeight;
-      phone.style.transform = `rotateY(${-8 + x * 22}deg) rotateX(${4 - y * 14}deg)`;
-    });
-  }
+  // auto-rotate while visible
+  let paused = false, visible = false, timer;
+  function pause() { paused = true; clearTimeout(timer); timer = setTimeout(() => (paused = false), 6000); }
+  stage.addEventListener("mouseenter", () => (paused = true));
+  stage.addEventListener("mouseleave", () => (paused = false));
+  new IntersectionObserver(([en]) => (visible = en.isIntersecting), { threshold: 0.3 }).observe(stage);
+  if (!reduceMotion) setInterval(() => { if (visible && !paused && !dragging && !document.querySelector(".modal.open")) next(); }, 3200);
+
+  window.addEventListener("resize", layout);
+  layout();
 }
 
-/* ---------- Page basics ---------- */
+/* ---------- 3D tilt cards ---------- */
+function initTilt() {
+  if (!canHover || reduceMotion) return;
+  document.querySelectorAll(".tilt").forEach(card => {
+    card.addEventListener("mousemove", e => {
+      const r = card.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      card.style.transform = `perspective(900px) rotateY(${(x - .5) * 16}deg) rotateX(${(.5 - y) * 16}deg) translateZ(8px)`;
+      card.style.setProperty("--gx", `${x * 100}%`);
+      card.style.setProperty("--gy", `${y * 100}%`);
+    });
+    card.addEventListener("mouseleave", () => (card.style.transform = ""));
+  });
+}
+
+/* ---------- Small extras ---------- */
+function initMarquee() {
+  const el = document.getElementById("marquee");
+  if (!el) return;
+  const words = [...GAMES.map(g => g.name), "Mobile Apps", "Mobile Games", "Made in India"];
+  const half = words.map(w => `<span>${esc(w)}</span>`).join("");
+  el.innerHTML = half + half;
+}
+function initCube() {
+  const faces = ["f1", "f2", "f3", "f4"];
+  faces.forEach((f, i) => {
+    const el = document.querySelector(`#cube .${f}`);
+    const g = GAMES[[0, 2, 5, 6][i]];
+    if (el && g) el.innerHTML = `<img src="${g.icon}" alt="" />`;
+  });
+}
+function initNav() {
+  const nav = document.querySelector(".nav");
+  const btn = document.querySelector(".menu-btn");
+  if (!nav) return;
+  const onScroll = () => nav.classList.toggle("scrolled", window.scrollY > 20);
+  window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
+  if (btn) {
+    btn.addEventListener("click", () => { const o = nav.classList.toggle("open"); btn.setAttribute("aria-expanded", o); });
+    nav.querySelectorAll(".nav-links a").forEach(a => a.addEventListener("click", () => nav.classList.remove("open")));
+  }
+}
 function initReveal() {
   const io = new IntersectionObserver(entries => {
     entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add("visible"); io.unobserve(en.target); } });
-  }, { threshold: 0.1 });
+  }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
   document.querySelectorAll(".reveal").forEach(el => io.observe(el));
 }
-function initMenu() {
-  const btn = document.querySelector(".menu-btn");
-  const links = document.querySelector(".nav-links");
-  if (!btn || !links) return;
-  btn.addEventListener("click", () => links.classList.toggle("open"));
-  links.querySelectorAll("a").forEach(a => a.addEventListener("click", () => links.classList.remove("open")));
-}
 
-renderGames();
 initModal();
-initPhone();
+initCarousel();
+initTilt();
+initMarquee();
+initCube();
+initNav();
 initReveal();
-initMenu();
 document.querySelectorAll(".year").forEach(y => (y.textContent = new Date().getFullYear()));
 
-// Direct link to a game, e.g. index.html#game-hearts
+// Direct link to an app, e.g. index.html#game-hearts
 const linked = GAMES.findIndex(g => location.hash === "#game-" + g.key);
 if (linked >= 0) openGame(linked);
