@@ -181,7 +181,7 @@ function initTilt() {
 function initMarquee() {
   const el = document.getElementById("marquee");
   if (!el) return;
-  const words = [...GAMES.map(g => g.name), "Mobile Apps", "Mobile Games", "Made in India"];
+  const words = [...GAMES.map(g => g.name), "Mobile Apps", "Mobile Games"];
   const half = words.map(w => `<span>${esc(w)}</span>`).join("");
   el.innerHTML = half + half;
 }
