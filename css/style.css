@@ -188,6 +188,17 @@ section { padding: 120px 0; position: relative; }
 .ring-dot.plus { display: grid; place-items: center; background: rgba(255,255,255,.06); font-size: 1.2rem; color: var(--cyan); }
 .ring-dot.on { opacity: 1; border-color: var(--cyan); transform: translateY(-3px); }
 
+.meta { display: flex; gap: 14px; align-items: center; font-size: .8rem; font-weight: 600; color: var(--text); margin: -2px 0 10px; }
+.meta span { display: inline-flex; align-items: center; gap: 5px; }
+.meta svg { width: 15px; height: 15px; stroke: var(--cyan); fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.meta .star { color: #fbbf24; }
+.meta small { color: var(--muted); font-weight: 500; }
+.meta .new { font-size: .66rem; letter-spacing: .12em; text-transform: uppercase; color: var(--pink); border: 1px solid rgba(255, 79, 216, .5); padding: 1px 8px; border-radius: 99px; }
+.modal-head .meta { margin: 8px 0 0; font-size: .9rem; }
+.source { margin-top: 18px; font-size: .78rem; color: var(--faint); }
+.app-card p { -webkit-line-clamp: 3; flex: none; }
+.app-card .acts { margin-top: auto; }
+
 /* ---------- Services (tilt cards) ---------- */
 .cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; perspective: 1200px; }
 .tilt {

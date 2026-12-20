@@ -1,19 +1,18 @@
 // ===== Nexora Studios — main site script =====
 
-const GAMES = [
-  { key: "callbreak", name: "Callbreak", id: "com.kaal.callbreak", tag: "Card game" },
-  { key: "crazy8", name: "Crazy 8", id: "com.kaal.crazy8", tag: "Card game" },
-  { key: "hearts", name: "Hearts", id: "com.kaal.hearts", tag: "Card game" },
-  { key: "teendopanch", name: "Teen Do Panch", id: "com.kaal.teendopanch", tag: "Card game" },
-  { key: "bhabhi", name: "Bhabhi", id: "com.kaal.bhabhi", tag: "Card game" },
-  { key: "scopaking", name: "Scopa King", id: "com.kaal.scopaking", tag: "Card game" },
-  { key: "mindi", name: "Mindi", id: "com.kaal.mindi", tag: "Card game" },
-].map(g => ({ ...g, ...(window.GAMES_DATA || {})[g.key] }));
+// App list, icons, screenshots, descriptions, downloads and ratings all come from
+// js/games-data.js, which is refreshed automatically from Google Play every day.
+const GAMES = Array.isArray(window.GAMES_DATA) ? window.GAMES_DATA : [];
 window.NEXORA_GAMES = GAMES;
 
 const esc = t => String(t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const playUrl = g => `https://play.google.com/store/apps/details?id=${g.id}`;
 const paragraphs = text => (text || "").split("\n").map(t => t.trim()).filter(Boolean);
+// "5K+" -> 5000
+const toNum = d => { const m = String(d || "").match(/([\d.,]+)\s*([KMB])?/i); return m ? parseFloat(m[1].replace(/,/g, "")) * ({ K: 1e3, M: 1e6, B: 1e9 }[(m[2] || "").toUpperCase()] || 1) : 0; };
+const short = n => n >= 1e6 ? +(n / 1e6).toFixed(1) + "M" : n >= 1e3 ? +(n / 1e3).toFixed(1) + "K" : String(n);
+const stars = g => g.rating ? `<span class="star">★</span> ${g.rating.toFixed(1)}${g.ratingCount ? ` <small>(${short(g.ratingCount)})</small>` : ""}` : `<span class="new">New</span>`;
+const meta = g => `<div class="meta"><span title="Downloads on Google Play"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></svg>${g.downloads || "—"}</span><span title="Google Play rating">${stars(g)}</span></div>`;
 const summary = text => paragraphs(text).find(t => t.length > 60) || "";
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const canHover = window.matchMedia("(hover: hover)").matches;
@@ -28,14 +27,15 @@ function openGame(i) {
   modal.querySelector(".modal-body").innerHTML = `
     <div class="modal-head">
       <img src="${g.icon}" alt="" width="92" height="92" />
-      <div><h3 id="modal-title">${esc(g.title || g.name)}</h3><span class="tag">Nexora Studios · ${g.tag}</span></div>
+      <div><h3 id="modal-title">${esc(g.title || g.name)}</h3><span class="tag">Nexora Studios · ${g.tag}</span>${meta(g)}</div>
     </div>
     <div class="shots">${(g.screenshots || []).map((src, n) => `<img src="${src}" alt="${esc(g.name)} screenshot ${n + 1}" loading="lazy" />`).join("")}</div>
     <div class="desc">${paragraphs(g.description).map(p => `<p>${esc(p)}</p>`).join("")}</div>
     <div class="modal-acts">
       <a class="btn btn-primary" href="${playUrl(g)}" target="_blank" rel="noopener">${PLAY_SVG} Get it on Google Play</a>
       <span class="soon">App Store · Coming soon</span>
-    </div>`;
+    </div>
+    ${g.updated ? `<p class="source">Downloads, rating, screenshots and description from Google Play · updated ${new Date(g.updated).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" })}</p>` : ""}`;
   modal.classList.add("open");
   document.body.style.overflow = "hidden";
   modal.querySelector(".modal-box").scrollTop = 0;
@@ -67,6 +67,7 @@ function initCarousel() {
     <article class="app-card" data-i="${i}">
       <div class="shot"><img src="${(g.screenshots || [])[0] || g.icon}" alt="" loading="lazy" draggable="false" /></div>
       <div class="head"><img src="${g.icon}" alt="${esc(g.name)} icon" draggable="false" /><div><span class="tag">${g.tag}</span><h3>${esc(g.name)}</h3></div></div>
+      ${meta(g)}
       <p>${esc(summary(g.description))}</p>
       <div class="acts">
         <button class="more-btn" data-open="${i}">More Details</button>
@@ -210,6 +211,20 @@ function initReveal() {
   document.querySelectorAll(".reveal").forEach(el => io.observe(el));
 }
 
+function initStats() {
+  const total = GAMES.reduce((s, g) => s + toNum(g.downloads), 0);
+  const rated = GAMES.filter(g => g.rating);
+  const set = (k, v) => document.querySelectorAll(`[data-stat="${k}"]`).forEach(el => (el.textContent = v));
+  set("apps", GAMES.length);
+  if (total) set("downloads", short(total) + "+");
+  if (rated.length) {
+    const avg = rated.reduce((s, g) => s + g.rating * (g.ratingCount || 1), 0) / rated.reduce((s, g) => s + (g.ratingCount || 1), 0);
+    set("rating", avg.toFixed(1) + "★");
+    document.querySelectorAll("[data-stat-label=rating]").forEach(el => (el.textContent = "Average rating"));
+  }
+}
+
+initStats();
 initModal();
 initCarousel();
 initTilt();

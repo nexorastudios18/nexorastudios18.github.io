@@ -1,0 +1,9 @@
+[
+  { "key": "callbreak",   "name": "Callbreak",     "id": "com.kaal.callbreak",   "tag": "Card game" },
+  { "key": "crazy8",      "name": "Crazy 8",       "id": "com.kaal.crazy8",      "tag": "Card game" },
+  { "key": "hearts",      "name": "Hearts",        "id": "com.kaal.hearts",      "tag": "Card game" },
+  { "key": "teendopanch", "name": "Teen Do Panch", "id": "com.kaal.teendopanch", "tag": "Card game" },
+  { "key": "bhabhi",      "name": "Bhabhi",        "id": "com.kaal.bhabhi",      "tag": "Card game" },
+  { "key": "scopaking",   "name": "Scopa King",    "id": "com.kaal.scopaking",   "tag": "Card game" },
+  { "key": "mindi",       "name": "Mindi",         "id": "com.kaal.mindi",       "tag": "Card game" }
+]
