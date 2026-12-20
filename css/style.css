@@ -340,7 +340,7 @@ footer { border-top: 1px solid var(--line); background: rgba(5, 6, 13, .85); bac
 @media (max-width: 600px) {
   section { padding: 84px 0; }
   .hero h1 { font-size: clamp(2.3rem, 10.5vw, 3rem); }
-  .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; width: 100%; }
+  .stats { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 10px; width: 100%; }
   .stats span { font-size: .78rem; display: block; line-height: 1.3; }
   .stats strong { font-size: 1.5rem; }
   .btn { height: 50px; padding: 0 20px; font-size: .94rem; }

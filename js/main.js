@@ -220,7 +220,7 @@ function initStats() {
   if (rated.length) {
     const avg = rated.reduce((s, g) => s + g.rating * (g.ratingCount || 1), 0) / rated.reduce((s, g) => s + (g.ratingCount || 1), 0);
     set("rating", avg.toFixed(1) + "★");
-    document.querySelectorAll("[data-stat-label=rating]").forEach(el => (el.textContent = "Average rating"));
+    document.querySelectorAll("[data-stat-box=rating]").forEach(el => (el.hidden = false));
   }
 }
 
