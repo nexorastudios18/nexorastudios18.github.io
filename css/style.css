@@ -261,7 +261,7 @@ footer a:hover { color: var(--text); }
     background: rgba(7,6,15,.97); border-bottom: 1px solid var(--border);
     max-height: 0; overflow: hidden; transition: max-height .3s;
   }
-  .nav-links.open { max-height: 300px; }
+  .nav-links.open { max-height: 420px; }
   .nav-links li a { display: block; padding: 14px 6%; }
   .stats { gap: 24px; }
   section { padding: 70px 0; }
