@@ -71,7 +71,6 @@ function init() {
   const specs = [
     ["A", "♠", false], ["K", "♥", true], ["Q", "♦", true], ["J", "♣", false],
     ["10", "♥", true], ["8", "♠", false], ["A", "♦", true], ["3", "♣", false],
-    ["5", "♥", true], ["2", "♠", false], ["7", "♦", true], ["K", "♣", false],
   ];
 
   const geo = new THREE.BoxGeometry(1.6, 2.22, 0.02);
@@ -95,6 +94,26 @@ function init() {
       bob: Math.random() * Math.PI * 2,
     };
     mesh.rotation.set(Math.random(), Math.random() * Math.PI, Math.random() * 0.5);
+    group.add(mesh); cards.push(mesh);
+  });
+
+  // Floating 3D app icons (real Nexora Studios app icons)
+  const loader = new THREE.TextureLoader();
+  const iconGeo = new THREE.BoxGeometry(1.35, 1.35, 0.12);
+  const iconEdge = new THREE.MeshStandardMaterial({ color: 0x2a2450, metalness: 0.5, roughness: 0.3 });
+  ["callbreak", "crazy8", "hearts", "teendopanch", "bhabhi", "scopaking", "mindi"].forEach((name, i) => {
+    const t = loader.load(`images/icons/${name}.png`);
+    t.colorSpace = THREE.SRGBColorSpace;
+    const front = new THREE.MeshStandardMaterial({ map: t, roughness: 0.3, metalness: 0.1 });
+    const mesh = new THREE.Mesh(iconGeo, [iconEdge, iconEdge, iconEdge, iconEdge, front, front]);
+    mesh.userData = {
+      angle: (i / 7) * Math.PI * 2 + 0.45,
+      radius: 2.2 + (i % 2) * 1.6,
+      y: (Math.random() - 0.5) * 3.5,
+      speed: 0.1 + Math.random() * 0.08,
+      spin: (Math.random() - 0.5) * 0.4,
+      bob: Math.random() * Math.PI * 2,
+    };
     group.add(mesh); cards.push(mesh);
   });
 

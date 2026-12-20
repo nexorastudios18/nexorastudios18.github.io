@@ -146,6 +146,15 @@ section { padding: 100px 0; position: relative; }
 .game-card { display: flex; flex-direction: column; }
 .game-card p { flex: 1; }
 
+.soon-card { border-style: dashed; border-color: rgba(139,92,246,.5); justify-content: center; text-align: center; }
+.soon-card .soon-icon {
+  width: 84px; height: 84px; margin: 0 auto 20px; border-radius: 20px; display: grid; place-items: center;
+  font-size: 3rem; font-weight: 300; color: #fff;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  box-shadow: 0 15px 30px rgba(139,92,246,.4);
+}
+.soon-card .details-btn { text-align: center; text-decoration: none; margin-top: 0; flex: none; }
+
 /* ---------- Game details pop-up ---------- */
 .modal {
   position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center;

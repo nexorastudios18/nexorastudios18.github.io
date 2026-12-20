@@ -43,8 +43,15 @@ function renderGames() {
       <p>${esc(summary(g.description))}</p>
       <button class="details-btn" data-game="${i}">More Details &rarr;</button>
       ${storeButtons(g)}
-    </article>`).join("");
-  grid.querySelectorAll(".details-btn").forEach(b => b.addEventListener("click", () => openGame(+b.dataset.game)));
+    </article>`).join("") + `
+    <article class="game-card soon-card reveal">
+      <div class="soon-icon">+</div>
+      <span class="tag">In development</span>
+      <h3>More apps &amp; games coming soon</h3>
+      <p>We're working on new apps and games for Android and iOS. Stay tuned, or tell us what you'd like us to build next!</p>
+      <a class="details-btn" href="#contact">Share your idea &rarr;</a>
+    </article>`;
+  grid.querySelectorAll("button.details-btn").forEach(b => b.addEventListener("click", () => openGame(+b.dataset.game)));
 }
 
 // Game details pop-up: screenshots + full Google Play description
