@@ -41,7 +41,7 @@ function renderGames() {
       <span class="tag">${g.tag}</span>
       <h3>${esc(g.name)}</h3>
       <p>${esc(summary(g.description))}</p>
-      <button class="details-btn" data-game="${i}">Screenshots &amp; details &rarr;</button>
+      <button class="details-btn" data-game="${i}">More Details &rarr;</button>
       ${storeButtons(g)}
     </article>`).join("");
   grid.querySelectorAll(".details-btn").forEach(b => b.addEventListener("click", () => openGame(+b.dataset.game)));
