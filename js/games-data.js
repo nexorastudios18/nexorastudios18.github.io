@@ -20,7 +20,7 @@ window.GAMES_DATA = [
     "downloads": "5K+",
     "rating": null,
     "ratingCount": null,
-    "updated": "2026-12-20"
+    "updated": "2026-12-23"
   },
   {
     "key": "crazy8",
@@ -42,7 +42,7 @@ window.GAMES_DATA = [
     "downloads": "1+",
     "rating": null,
     "ratingCount": null,
-    "updated": "2026-12-20"
+    "updated": "2026-12-23"
   },
   {
     "key": "hearts",
@@ -62,10 +62,10 @@ window.GAMES_DATA = [
       "images/screens/hearts-7.jpg?v=e61736a7"
     ],
     "screenshotsVersion": "e61736a7",
-    "downloads": "1+",
+    "downloads": "5+",
     "rating": null,
     "ratingCount": null,
-    "updated": "2026-12-20"
+    "updated": "2026-12-23"
   },
   {
     "key": "teendopanch",
@@ -87,7 +87,7 @@ window.GAMES_DATA = [
     "downloads": "10+",
     "rating": null,
     "ratingCount": null,
-    "updated": "2026-12-20"
+    "updated": "2026-12-23"
   },
   {
     "key": "bhabhi",
@@ -109,7 +109,7 @@ window.GAMES_DATA = [
     "downloads": "500+",
     "rating": null,
     "ratingCount": null,
-    "updated": "2026-12-20"
+    "updated": "2026-12-23"
   },
   {
     "key": "scopaking",
@@ -131,7 +131,7 @@ window.GAMES_DATA = [
     "downloads": "100+",
     "rating": null,
     "ratingCount": null,
-    "updated": "2026-12-20"
+    "updated": "2026-12-23"
   },
   {
     "key": "mindi",
@@ -153,6 +153,6 @@ window.GAMES_DATA = [
     "downloads": "1K+",
     "rating": null,
     "ratingCount": null,
-    "updated": "2026-12-20"
+    "updated": "2026-12-23"
   }
 ];
