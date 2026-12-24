@@ -92,6 +92,9 @@ main, footer, .nav, .page-hero { position: relative; z-index: 2; }
 @media (max-width: 960px) { .hero-logo { margin: 0 auto 22px; } }
 @media (max-width: 600px) { .hero-logo { width: 104px; height: 104px; border-radius: 22px; } }
 .cube .f5 img, .cube .f6 img { border-radius: 22px; }
+.app-logo { border-radius: 34px; }
+.page-hero .inline-link { color: var(--cyan); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+.page-hero .app-legal { margin-top: 10px; font-size: .92rem; }
 .policy code { font-size: .9em; padding: 1px 6px; border-radius: 6px; background: rgba(255,255,255,.08); }
 
 /* ---------- Buttons ---------- */
