@@ -8,7 +8,9 @@
     "ios": null,
     "effective": "December 24, 2026",
     "updated": "December 24, 2026",
-    "brand": "#d97706", "tint": "#fff7ed", "tintLine": "#fed7aa",
+    "brand": "#d97706",
+    "tint": "#fff7ed",
+    "tintLine": "#fed7aa",
     "privacyDesc": "Privacy Policy for Drishti: Astrology & Kundali by Nexora Studios. Birth details stay on your phone, no account, no GPS, ads by Google AdMob.",
     "termsDesc": "Terms and Conditions for Drishti: Astrology & Kundali by Nexora Studios, including the astrology disclaimer."
   },
@@ -21,8 +23,25 @@
     "ios": null,
     "effective": "December 24, 2026",
     "updated": "December 24, 2026",
-    "brand": "#15803d", "tint": "#f0fdf4", "tintLine": "#bbf7d0",
+    "brand": "#15803d",
+    "tint": "#f0fdf4",
+    "tintLine": "#bbf7d0",
     "privacyDesc": "Privacy Policy for Scopa King: Offline Card Game by Nexora Studios. No account, offline play, ads by Google AdMob, analytics by Google Firebase.",
     "termsDesc": "Terms and Conditions for Scopa King: Offline Card Game by Nexora Studios, including virtual coins and rewards."
+  },
+  {
+    "key": "crazy8",
+    "name": "Crazy 8: Classic Card Game",
+    "short": "Crazy 8",
+    "package": "com.kaal.crazy8",
+    "icon": "images/icons/crazy8.png",
+    "ios": null,
+    "effective": "December 24, 2026",
+    "updated": "December 24, 2026",
+    "brand": "#1d4ed8",
+    "tint": "#eff6ff",
+    "tintLine": "#bfdbfe",
+    "privacyDesc": "Privacy Policy for Crazy 8: Classic Card Game by Nexora Studios. No account, fully offline, profile stays on your phone, ads by Google AdMob.",
+    "termsDesc": "Terms and Conditions for Crazy 8: Classic Card Game by Nexora Studios."
   }
 ]
