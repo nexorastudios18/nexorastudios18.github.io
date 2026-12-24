@@ -88,5 +88,20 @@
     "tintLine": "#ddd6fe",
     "privacyDesc": "Privacy Policy for Mindi: Offline Card Game by Nexora Studios. No account, offline play, profile stays on your phone, ads by Google AdMob, Meta and Unity, optional Google Play purchases.",
     "termsDesc": "Terms and Conditions for Mindi: Offline Card Game by Nexora Studios, including virtual coins, mini games, purchases and no real-money gambling."
+  },
+  {
+    "key": "bhabhi",
+    "name": "Bhabhi Thulla: Offline Cards",
+    "short": "Bhabhi",
+    "package": "com.kaal.bhabhi",
+    "icon": "images/icons/bhabhi.png",
+    "ios": null,
+    "effective": "December 24, 2026",
+    "updated": "December 24, 2026",
+    "brand": "#be185d",
+    "tint": "#fdf2f8",
+    "tintLine": "#fbcfe8",
+    "privacyDesc": "Privacy Policy for Bhabhi Thulla: Offline Cards by Nexora Studios. No account, offline play, profile stays on your phone, ads by Google AdMob and Unity, Firebase analytics.",
+    "termsDesc": "Terms and Conditions for Bhabhi Thulla: Offline Cards by Nexora Studios."
   }
 ]
