@@ -73,5 +73,20 @@
     "tintLine": "#fde68a",
     "privacyDesc": "Privacy Policy for Callbreak: Offline Card Game by Nexora Studios. No account, offline play, profile stays on your phone, ads by Google AdMob, Meta and Unity.",
     "termsDesc": "Terms and Conditions for Callbreak: Offline Card Game by Nexora Studios, including virtual coins."
+  },
+  {
+    "key": "mindi",
+    "name": "Mindi: Offline Card Game",
+    "short": "Mindi",
+    "package": "com.kaal.mindi",
+    "icon": "images/icons/mindi.png",
+    "ios": null,
+    "effective": "December 24, 2026",
+    "updated": "December 24, 2026",
+    "brand": "#7c3aed",
+    "tint": "#f5f3ff",
+    "tintLine": "#ddd6fe",
+    "privacyDesc": "Privacy Policy for Mindi: Offline Card Game by Nexora Studios. No account, offline play, profile stays on your phone, ads by Google AdMob, Meta and Unity, optional Google Play purchases.",
+    "termsDesc": "Terms and Conditions for Mindi: Offline Card Game by Nexora Studios, including virtual coins, mini games, purchases and no real-money gambling."
   }
 ]
