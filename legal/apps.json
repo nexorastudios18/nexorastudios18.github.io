@@ -43,5 +43,20 @@
     "tintLine": "#bfdbfe",
     "privacyDesc": "Privacy Policy for Crazy 8: Classic Card Game by Nexora Studios. No account, fully offline, profile stays on your phone, ads by Google AdMob.",
     "termsDesc": "Terms and Conditions for Crazy 8: Classic Card Game by Nexora Studios."
+  },
+  {
+    "key": "hearts",
+    "name": "Hearts: Card Game Offline",
+    "short": "Hearts",
+    "package": "com.kaal.hearts",
+    "icon": "images/icons/hearts.png",
+    "ios": null,
+    "effective": "December 24, 2026",
+    "updated": "December 24, 2026",
+    "brand": "#dc2626",
+    "tint": "#fef2f2",
+    "tintLine": "#fecaca",
+    "privacyDesc": "Privacy Policy for Hearts: Card Game Offline by Nexora Studios. No sign-up, fully offline, progress stays on your phone, ads by Google AdMob.",
+    "termsDesc": "Terms and Conditions for Hearts: Card Game Offline by Nexora Studios."
   }
 ]
