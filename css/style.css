@@ -88,6 +88,10 @@ main, footer, .nav, .page-hero { position: relative; z-index: 2; }
 .brand-logo { width: 38px; height: 38px; border-radius: 10px; box-shadow: 0 6px 20px rgba(34, 140, 255, .45); }
 .page-logo { width: 150px; height: 150px; margin: 0 auto 18px; border-radius: 28px; box-shadow: 0 20px 60px -10px rgba(30, 140, 255, .55); animation: logoFloat 6s ease-in-out infinite; }
 @keyframes logoFloat { 0%, 100% { transform: perspective(600px) rotateY(-8deg) translateY(0); } 50% { transform: perspective(600px) rotateY(8deg) translateY(-8px); } }
+.hero-logo { display: block; width: 132px; height: 132px; margin-bottom: 26px; border-radius: 26px; box-shadow: 0 20px 60px -12px rgba(30, 140, 255, .6); animation: logoFloat 6s ease-in-out infinite; }
+@media (max-width: 960px) { .hero-logo { margin: 0 auto 22px; } }
+@media (max-width: 600px) { .hero-logo { width: 104px; height: 104px; border-radius: 22px; } }
+.cube .f5 img, .cube .f6 img { border-radius: 22px; }
 .policy code { font-size: .9em; padding: 1px 6px; border-radius: 6px; background: rgba(255,255,255,.08); }
 
 /* ---------- Buttons ---------- */
