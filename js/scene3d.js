@@ -136,10 +136,16 @@ function init() {
   const bgrad = bx.createLinearGradient(0, 0, 512, bc.height);
   bgrad.addColorStop(0, "#2a1f6e"); bgrad.addColorStop(1, "#0b3a4a");
   bx.fillStyle = bgrad; roundRect(bx, 0, 0, 512, bc.height, 70); bx.fill();
-  bx.fillStyle = "rgba(255,255,255,.9)"; bx.font = "bold 150px Arial"; bx.textAlign = "center"; bx.textBaseline = "middle";
-  bx.fillText("N", 256, bc.height / 2);
-  bx.font = "600 34px Arial"; bx.fillStyle = "rgba(255,255,255,.6)"; bx.fillText("NEXORA STUDIOS", 256, bc.height / 2 + 120);
-  const back = new THREE.Mesh(new THREE.PlaneGeometry(W - 0.12, H - 0.12), new THREE.MeshStandardMaterial({ map: canvasTexture(bc), metalness: 0.5, roughness: 0.3, transparent: true }));
+  const backTex = canvasTexture(bc);
+  // company logo on the back of the phone
+  loadImage("images/logo/nexora-logo.png").then(im => {
+    if (!im) return;
+    const size = 380;
+    bx.save(); roundRect(bx, 256 - size / 2, bc.height / 2 - size / 2, size, size, 60); bx.clip();
+    bx.drawImage(im, 256 - size / 2, bc.height / 2 - size / 2, size, size); bx.restore();
+    backTex.needsUpdate = true;
+  });
+  const back = new THREE.Mesh(new THREE.PlaneGeometry(W - 0.12, H - 0.12), new THREE.MeshStandardMaterial({ map: backTex, metalness: 0.5, roughness: 0.3, transparent: true }));
   back.position.z = -D / 2 - 0.004; back.rotation.y = Math.PI;
   phone.add(back);
   const bump = new THREE.Mesh(new RoundedBoxGeometry(0.9, 0.9, 0.12, 4, 0.2), new THREE.MeshPhysicalMaterial({ color: 0x111122, metalness: 0.9, roughness: 0.2, clearcoat: 1 }));
