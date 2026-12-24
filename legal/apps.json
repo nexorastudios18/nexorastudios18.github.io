@@ -103,5 +103,20 @@
     "tintLine": "#fbcfe8",
     "privacyDesc": "Privacy Policy for Bhabhi Thulla: Offline Cards by Nexora Studios. No account, offline play, profile stays on your phone, ads by Google AdMob and Unity, Firebase analytics.",
     "termsDesc": "Terms and Conditions for Bhabhi Thulla: Offline Cards by Nexora Studios."
+  },
+  {
+    "key": "teendopanch",
+    "name": "Teen Do Panch: 3-2-5 Card Game",
+    "short": "Teen Do Panch",
+    "package": "com.kaal.teendopanch",
+    "icon": "images/icons/teendopanch.png",
+    "ios": null,
+    "effective": "December 24, 2026",
+    "updated": "December 24, 2026",
+    "brand": "#0f766e",
+    "tint": "#f0fdfa",
+    "tintLine": "#99f6e4",
+    "privacyDesc": "Privacy Policy for Teen Do Panch: 3-2-5 Card Game by Nexora Studios. No account, offline play, profile stays on your phone, ads by Google AdMob and Unity, Firebase analytics.",
+    "termsDesc": "Terms and Conditions for Teen Do Panch: 3-2-5 Card Game by Nexora Studios."
   }
 ]
