@@ -58,5 +58,20 @@
     "tintLine": "#fecaca",
     "privacyDesc": "Privacy Policy for Hearts: Card Game Offline by Nexora Studios. No sign-up, fully offline, progress stays on your phone, ads by Google AdMob.",
     "termsDesc": "Terms and Conditions for Hearts: Card Game Offline by Nexora Studios."
+  },
+  {
+    "key": "callbreak",
+    "name": "Callbreak: Offline Card Game",
+    "short": "Callbreak",
+    "package": "com.kaal.callbreak",
+    "icon": "images/icons/callbreak.png",
+    "ios": null,
+    "effective": "December 24, 2026",
+    "updated": "December 24, 2026",
+    "brand": "#a16207",
+    "tint": "#fefce8",
+    "tintLine": "#fde68a",
+    "privacyDesc": "Privacy Policy for Callbreak: Offline Card Game by Nexora Studios. No account, offline play, profile stays on your phone, ads by Google AdMob, Meta and Unity.",
+    "termsDesc": "Terms and Conditions for Callbreak: Offline Card Game by Nexora Studios, including virtual coins."
   }
 ]
