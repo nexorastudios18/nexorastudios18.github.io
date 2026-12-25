@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — Daily Organizer</title>
+  <meta name="description" content="Privacy Policy for Daily Organizer by Nexora Studios. No account, your data stays on your device, ads by Google AdMob." />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="canonical" href="https://nexorastudios18.github.io/apps/dailyorganizer/privacy-policy.html" />
+  <link rel="icon" type="image/png" href="icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root { --brand: #0d9488; --ink: #0f172a; --text: #334155; --muted: #64748b; --line: #e2e8f0; --bg: #f8fafc; --tint: #f0fdfa; --tint-line: #99f6e4; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; -webkit-font-smoothing: antialiased; }
+    a { color: var(--brand); }
+    header { background: #fff; border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 10; }
+    .bar { max-width: 860px; margin: 0 auto; padding: 0 20px; height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .app { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.08rem; color: var(--brand); text-decoration: none; white-space: nowrap; }
+    .app img { width: 34px; height: 34px; border-radius: 9px; }
+    nav { display: flex; gap: 22px; font-size: .92rem; }
+    nav a { color: var(--text); text-decoration: none; white-space: nowrap; }
+    nav a.on, nav a:hover { color: var(--brand); }
+    main { max-width: 780px; margin: 0 auto; padding: 40px 20px 30px; }
+    h1 { font-size: clamp(1.8rem, 5vw, 2.2rem); color: var(--ink); line-height: 1.2; letter-spacing: -.02em; }
+    .dates { font-size: .85rem; color: var(--muted); margin: 8px 0 22px; }
+    .intro { background: var(--tint); border: 1px solid var(--tint-line); border-radius: 12px; padding: 18px 20px; color: var(--ink); margin-bottom: 18px; }
+    .intro p + p { margin-top: 10px; }
+    .card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; margin-bottom: 14px; }
+    .card h2 { font-size: 1.06rem; color: var(--ink); margin-bottom: 10px; line-height: 1.35; }
+    .card p, .card li { font-size: .95rem; }
+    .card p + p, .card p + ul, .card ul + p { margin-top: 10px; }
+    .card ul { padding-left: 20px; }
+    .card li + li { margin-top: 6px; }
+    .card strong { color: var(--ink); }
+    .card .note { background: var(--tint); border: 1px solid var(--tint-line); border-radius: 10px; padding: 12px 14px; margin-top: 10px; }
+    code { font-size: .86em; background: #f1f5f9; border: 1px solid var(--line); border-radius: 5px; padding: 1px 5px; color: var(--ink); }
+    footer { text-align: center; font-size: .85rem; color: var(--muted); padding: 10px 20px 46px; }
+    footer p + p { margin-top: 6px; }
+    footer a { text-decoration: none; font-weight: 500; }
+    .site-foot { background: #fff; border-top: 1px solid var(--line); margin-top: 30px; text-align: left; padding: 0; }
+    .foot-in { max-width: 860px; margin: 0 auto; padding: 34px 20px 26px; display: grid; grid-template-columns: 1.3fr 1fr 1.2fr; gap: 28px; }
+    .foot-app { display: flex; align-items: center; gap: 12px; }
+    .foot-app img { width: 46px; height: 46px; border-radius: 12px; }
+    .foot-app b { display: block; color: var(--ink); font-size: 1rem; line-height: 1.3; }
+    .foot-app span { font-size: .82rem; color: var(--muted); }
+    .site-foot h3 { font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; font-weight: 600; }
+    .foot-links { list-style: none; display: grid; gap: 8px; font-size: .92rem; }
+    .foot-links a { color: var(--text); text-decoration: none; }
+    .foot-links a:hover { color: var(--brand); }
+    .stores { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+    .store { display: inline-flex; align-items: center; gap: 10px; height: 48px; min-width: 172px; padding: 0 16px 0 12px; border-radius: 10px; background: #000; color: #fff; text-decoration: none; border: 1px solid #000; transition: transform .2s; }
+    a.store:hover { transform: translateY(-2px); }
+    .store svg { width: 24px; height: 24px; flex-shrink: 0; }
+    .store span { display: flex; flex-direction: column; line-height: 1.1; font-weight: 600; font-size: 1.02rem; }
+    .store span { white-space: nowrap; }
+    .foot-meta { margin-top: 14px; font-size: .88rem; color: var(--muted); line-height: 1.7; }
+    .foot-meta strong { color: var(--ink); font-weight: 600; }
+    .store small { font-size: .62rem; font-weight: 500; letter-spacing: .02em; }
+    .store.soon { background: #f1f5f9; color: var(--muted); border-color: var(--line); cursor: default; }
+    .store em { font-style: normal; font-size: .62rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--brand); margin-left: auto; padding-left: 8px; }
+    .copy { border-top: 1px solid var(--line); text-align: center; font-size: .82rem; color: var(--muted); padding: 16px 20px 22px; }
+    .copy a { color: var(--muted); }
+    @media (max-width: 680px) { .foot-in { grid-template-columns: 1fr 1fr; } .foot-brand { grid-column: 1 / -1; } .store { min-width: 0; padding: 0 12px 0 10px; } .store span { font-size: .95rem; } }
+    @media (max-width: 520px) { nav { gap: 14px; font-size: .86rem; } .app span { display: none; } .card { padding: 18px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="bar">
+      <a class="app" href="privacy-policy.html"><img src="icon.png" alt="" width="34" height="34" /><span>Daily Organizer</span></a>
+      <nav>
+        <a href="privacy-policy.html" class="on">Privacy Policy</a>
+        <a href="terms.html">Terms &amp; Conditions</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h1>Privacy Policy</h1>
+    <p class="dates">Effective Date: December 26, 2026 &bull; Last Updated: December 26, 2026 &bull; Package: <code>com.nexora.dailyorganizer</code></p>
+
+    <div class="intro">
+      <p>This Privacy Policy explains what information the <strong>Daily Organizer</strong> app (“Daily Organizer” or “the app”) for Android and iOS collects, why, and the choices you have. Daily Organizer is developed and published by Nexora Studios (“we”, “us” or “our”).</p>
+      <p><strong>In short:</strong> everything you enter in Daily Organizer stays on your device. There is no account, and we have no servers for this app and never receive your content. The app is free and shows ads from Google AdMob, which collects some device and usage data. We do not sell your data. Questions: <a href="mailto:help.nxora@gmail.com?subject=Daily%20Organizer%20privacy">help.nxora@gmail.com</a>.</p>
+    </div>
+
+    <section class="card">
+      <h2>1. Information Stored on Your Device</h2>
+      <ul>
+        <li>Tasks, notes and reminders you create.</li>
+      </ul>
+      <p>All of this is stored <strong>only on your device</strong>, and we cannot see it. It leaves your device only when you share, export or save it somewhere yourself, or when your device’s own backup service (such as Google or iCloud backup) includes app data.</p>
+    </section>
+    <section class="card">
+      <h2>2. No Account Needed</h2>
+      <p>Daily Organizer has no sign-in and no user accounts, and we have no servers for this app. You do not give us your name, email address or phone number to use it.</p>
+    </section>
+    <section class="card">
+      <h2>3. Permissions</h2>
+      <p>Daily Organizer only asks for what it needs:</p>
+      <ul>
+        <li><strong>Notifications</strong> and <strong>run at startup</strong>: to show the reminders you set, and to restore them after your phone restarts. Notifications are off until you allow them.</li>
+        <li><strong>Internet:</strong> for ads, consent choices, update checks and links you open.</li>
+      </ul>
+      <p>You can refuse or withdraw a permission in your phone’s settings; the feature that needs it will then not work. Daily Organizer does not ask for your precise location, contacts or microphone.</p>
+    </section>
+    <section class="card">
+      <h2>4. Advertising (Google AdMob)</h2>
+      <p>Daily Organizer is free and is paid for by banner and full-screen ads served by Google AdMob. When you are online, Google may collect your IP address (which can be used to estimate your general location), device identifiers such as the advertising ID, app and ad interactions, and diagnostic information. Google and its partners use this to show and measure ads, to prevent fraud and, where allowed, to personalise ads.</p>
+      <ul>
+        <li>Where the law requires it, the app asks for your consent before ads are requested. You can change your answer at any time in <em>Settings → Ad privacy choices</em>, when that option is shown.</li>
+        <li>On Android you can delete or reset your advertising ID in your phone’s privacy or Google settings. On iOS you can control tracking in <em>Settings → Privacy &amp; Security → Tracking</em>.</li>
+        <li>What you save in the app is never shared with ad networks.</li>
+      </ul>
+      <p>Google’s use of advertising data is described at <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">policies.google.com/technologies/ads</a>.</p>
+    </section>
+    <section class="card">
+      <h2>5. Other Services</h2>
+      <ul>
+        <li><strong>Update checks:</strong> the app asks Google Play or the Apple App Store whether a newer version exists. The store receives the app’s identifier and technical data such as your IP address.</li>
+        <li><strong>App stores:</strong> Google and Apple handle downloads under their own privacy policies and may give us statistics and crash reports that do not contain your content.</li>
+        <li><strong>Links:</strong> websites you open from the app have their own privacy policies.</li>
+      </ul>
+      <p>Daily Organizer does not use Firebase, Google Analytics or any other analytics service, and it has no in-app purchases.</p>
+    </section>
+    <section class="card">
+      <h2>6. When You Email Us</h2>
+      <p>If you write to our support address, we receive your email address and whatever you include. We use it only to answer you, and keep it only as long as needed for that or as the law requires.</p>
+    </section>
+    <section class="card">
+      <h2>7. Sharing and Selling</h2>
+      <p>We do not sell the content you save, and we cannot share it because we do not receive it. Advertising data is collected by Google as described above. Some laws may call this “sharing” or “selling” data for advertising; you can use the ad choices above to opt out.</p>
+    </section>
+    <section class="card">
+      <h2>8. Keeping and Deleting Your Data</h2>
+      <ul>
+        <li>Your content stays on your device until you delete it. You can delete single items in the app, use <em>Settings → Erase all data</em>, or uninstall the app.</li>
+        <li>Files you exported, shared or saved to your gallery, and copies in device backups, must be deleted separately.</li>
+        <li>Because Daily Organizer has no accounts, we hold no personal data about you on our servers to delete. Data held by Google is kept under Google’s policies.</li>
+      </ul>
+    </section>
+    <section class="card">
+      <h2>9. Security</h2>
+      <p>Your content is kept in storage that your device reserves for each app. Daily Organizer has no password of its own, so anyone who can unlock your phone can open it: please use a screen lock. Backup files you export are not encrypted, so keep them safe. Network traffic uses HTTPS.</p>
+    </section>
+    <section class="card">
+      <h2>10. Children</h2>
+      <p>Daily Organizer is not directed at children under 13, and we do not knowingly collect personal information from them. If you believe a child has sent us personal information, email <a href="mailto:help.nxora@gmail.com">help.nxora@gmail.com</a> and we will delete it. Where the law sets a higher age for consent, a parent or guardian must agree.</p>
+    </section>
+    <section class="card">
+      <h2>11. Your Rights</h2>
+      <p>Depending on where you live, including under India’s Digital Personal Data Protection Act, 2023 and the EU/UK GDPR, you may have the right to access, correct, delete or receive a copy of your personal data, to withdraw consent (for example to personalised ads) and to complain to a data protection authority. You can view, export and delete your content in the app yourself. For anything else, email us; for data held by Google, use Google’s privacy tools.</p>
+    </section>
+    <section class="card">
+      <h2>12. Changes to This Policy</h2>
+      <p>If this policy changes, we will update the date at the top of this page. If the app starts to collect new kinds of data, we will update this page first and ask for your consent where the law requires it.</p>
+    </section>
+    <section class="card">
+      <h2>13. Contact Us</h2>
+      <p class="note"><strong>Nexora Studios</strong><br />Email: <a href="mailto:help.nxora@gmail.com?subject=Daily%20Organizer%20privacy">help.nxora@gmail.com</a><br />Website: <a href="https://nexorastudios18.github.io/">nexorastudios18.github.io</a></p>
+      <p>This policy covers the Daily Organizer app only. Our other apps and games are covered by their own policies and the <a href="https://nexorastudios18.github.io/privacy-policy.html">Nexora Studios Privacy Policy</a>.</p>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="foot-in">
+      <div class="foot-brand">
+        <div class="foot-app"><img src="icon.png" alt="" width="46" height="46" /><div><b>Daily Organizer</b><span>by Nexora Studios</span></div></div>
+        <p class="foot-meta">Developer: <strong>Nexora Studios</strong><br />Support: <a href="mailto:help.nxora@gmail.com?subject=Daily%20Organizer%20support">help.nxora@gmail.com</a></p>
+      </div>
+      <div>
+        <h3>Legal</h3>
+        <ul class="foot-links">
+          <li><a href="privacy-policy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms &amp; Conditions</a></li>
+          <li><a href="https://nexorastudios18.github.io/">Nexora Studios</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Get the app</h3>
+        <div class="stores">
+          <a class="store" href="https://play.google.com/store/apps/details?id=com.nexora.dailyorganizer" target="_blank" rel="noopener" aria-label="Get it on Google Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#34d399" d="M3.6 1.8 13.8 12 3.6 22.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1z"/><path fill="#fbbf24" d="m17.1 8.7-3.3 3.3 3.3 3.3 3.8-2.2c.7-.4.7-1.4 0-1.8z"/><path fill="#60a5fa" d="M3.6 1.8c.3-.2.8-.2 1.2 0l12.3 6.9-3.3 3.3z"/><path fill="#f87171" d="M13.8 12l3.3 3.3-12.3 6.9c-.4.2-.9.2-1.2 0z"/></svg><span><small>GET IT ON</small>Google Play</span></a>
+          <span class="store soon" aria-label="App Store version coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.1 1.1.1 2.3-.6 3.1-1.5z"/></svg><span><small>Download on the</small>App Store</span><em>Soon</em></span>
+        </div>
+      </div>
+    </div>
+    <p class="copy">&copy; <span id="y">2026</span> Nexora Studios. All rights reserved.</p>
+  </footer>
+  <script>document.getElementById("y").textContent = new Date().getFullYear();</script>
+</body>
+</html>
